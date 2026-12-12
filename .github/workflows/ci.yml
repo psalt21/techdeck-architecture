@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: swift test (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    defaults:
+      run:
+        working-directory: patterns
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test
+
+  macos:
+    name: swift test (macOS)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: patterns
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test
